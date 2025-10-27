@@ -1,9 +1,15 @@
 import React from 'react'
 import { Button } from '@/components/ui/button'
+import prisma from '@/lib/db';
 
-const page = () => {
+const page = async() => {
+  const users = await prisma.user.findMany();
   return (
-    <Button>Click me</Button>
+    <>
+      {users.map((user:any) => (
+        <div key={user.id}>{user.name}</div>
+      ))}
+    </>
   )
 }
 
